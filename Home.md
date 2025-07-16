@@ -11,6 +11,7 @@ These Wiki pages provide a comprehensive guide on how to build low latency strea
 - Windows 10
 - Windows 11
 - Windows Server 2019 or newer
+- Ubuntu 24.04/22.04 with the AMD proprietary driver with AMF support installed. Other distributions, such as RHEL and SLED, supported by the AMD driver *should* also work, however we are not testing with these distributions and dependency packages needed to successfully build the SDK on these systems would be different.
 
 ## Hardware Requirements
 ### Server:
@@ -18,6 +19,7 @@ An AMD GPU or APU supported by the current display driver. Currently this includ
 
 ### Client:
 - **Microsoft Windows:** An AMD, NVidia or Intel GPU or APU with a hardware-accelerated video decoder, supporting at least one of the following video codecs: AVC/h.264, HEVC/h.265 or AV1.
+- **Linux:** An AMD GPU or APU with a hardware-accelerated video decoder, supporting at least one of the following video codecs: AVC/h.264, HEVC/h.265 or AV1.
 
 ## Installing and Building SDK Libraries and Samples
 - [Installing and Building AMD Interactive Streaming SDK](Installing-and-Building-Streaming-SDK).

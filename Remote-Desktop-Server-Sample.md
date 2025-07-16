@@ -22,12 +22,14 @@ Run the *RemoteDesktopServer* executable with the following command line paramet
 - **-Capture *[AMD|DD]*** - *Windows only*. Selects the display capture API. Specify *AMD* for AMD Direct Capture or *DD* for Microsoft Desktop Duplication API. Default: *AMD*.
 - **-CaptureMode *[Framerate|Present]*** - specifies the capture mode when AMD Direct Display Capture is used. *Framerate* configures AMD Direct Capture to produce a sequence of frames at the specified frame rate. *Present* triggers capture only when the image on the display is updated. This option is not applicable when Microsoft Desktop Duplication API is used. Default: *Framerate*.
 - **-Framerate *\<fps\>*** - specifies the frame rate video will be captured at when AMD Direct Display Capture is used. This option is not applicable when Microsoft Desktop Duplication API is used. Default: *60*.
+- **-CaptureCopy *[true|false]*** - forces the capture component to copy the captured frame buffer and output the copied surface instead of the internal frame buffer. When set to *true*, the Display Capture component would be forced to always output a copy of the internal buffer. When *false*, copy will be invoked automatically on the DX12 pipeline when the display resolution equals the resolution of the encoded video stream and the pixel format of the captured surface is compatible with the pixel format the video encoder can accept. See the [Display Capture Consideration](Configuration-Considerations#Copy-On-Capture) for a more detailed explanation. Default: *false*.
 - **-VideoAPI *[DX12|DX11]*** - specifies the graphical API used by the server's video pipeline. *Windows only*. Default: *DX12*.
 ### Video Encoding Parameters:
 - **-VideoCodec *[AVC|H264|HEVC|H265|AV1]*** - specifies the video codec to be used for video compression. *H264* and *H265* are aliases for *AVC* and *HEVC* respectively. Default: *HEVC*.
 - **-VideoBitrate *\<bitrate\>*** - specifies the average bitrate in bits-per-second the video stream will be encoded at. Note that this is the **target average bitrate** and is not guaranteed to be constant - for example, a static image on the server's desktop might compress to a much lower bitrate, while a highly dynamic game scene may produce spikes above the specified bitrate. This behavior is normal and is determined by the nature of lossy video compression. For more information about choosing the appropriate bitrate, please refer to the [Configuration Considerations](Configuration-Considerations#Selecting-Optimal-Video-Bitrate) section. Default: *20000000 (20Mbps)*.
 - **-Resolution *\<width,height\>*** - specifies the resolution of the encoded video stream. Please refer to the [Configuration Considerations](Configuration-Considerations#Selecting-Optimal-Video-Resolution) section for more details. Default: *1920,1080*.
 - **-PreserveAspectRatio *[true/false]*** - specifies whether the aspect ratio of the server's display should be preserved when it is different from the aspect ratio of the encoded video stream. Default: *true*.
+- **-EFCOff *[true|false]*** - forces shader-based color space conversion by disabling the color space converter built into the video encoder. Default: *false*.
 - **-Hdr *[true|false]*** - enables High Dynamic Range (HDR) streaming. HDR allows for a more naturally looking video when enabled and the client is connected to an HDR-capable monitor. **NOTE:** HDR must be enabled on both the server and the client at the OS level for accurate color reproduction. Default: *false*.
 ### Audio Encoding Parameters:
 - **-AudioCodec *[AAC|OPUS]*** - specifies the audio codec to be used for audio compression. Default: *AAC*.
@@ -54,6 +56,22 @@ Run the *RemoteDesktopServer* executable with the following command line paramet
 - **-LogFile *\<passphrase\>*** - specifies the path to the log file. Default: *RemoteDesktopServer.log* located in the executable's directory.
 - **-Interactive *[true|false]*** - specifies whether the server is run in the interactive mode or as a background process. Default: *true*.
 - **-Shutdown *\<port\>*** - shutdown the server running in the background mode. The *port* value must match the value specified in the *-port* parameter when the server is started.
+
+### Running instructions:
+- Run a server with elevated permissions:
+    - Execute the command:
+        - sudo -E ./RemoteDesktopServer
+    - Explanation:
+        - sudo: Runs the command with superuser privileges.
+        - -E: Preserves the current environment variables when running the command with sudo.
+
+- To suppress the message "Warning: Captured surface is DCC, copy may be needed to avoid corruption (AMF_DISPLAYCAPTURE_DUPLICATEOUTPUT)" during server execution:
+    - Add AMD_DEBUG=nodcc on a separate line in /etc/environ.
+    - Add the following lines to the file /etc/amd/amdPalSettings.cfg (If the file doesn't exist, create it first):
+        - ForceOptimizedDisplay,0
+        - DccEnable,0
+    - Reboot your system to apply the changes.
+
 ## Code Overview
 This section provides a high level overview of the Remote Desktop Server sample's code. The sample's source code is located in the *samples/RemoteDesktopServer/* directory. This overview is not meant to be a reference, but is designed to provide guidance as you navigate the source code and help in understanding of the most important and the not-so-obvious aspects of the sample. We suggest that you follow the source code while reading this section.
 
@@ -96,3 +114,12 @@ If you wish to replace the AMD Transport protocol with another protocol, derive 
 
 ### Handling User Input
 The Remote Desktop Server sample receives user input events from the Network Transport and injects them into the corresponding input queues. All input devices on the server are represented by a set of \"driver\" classes derived from the *ssdk\:\:ctls\:\:ControllerBaseSvr* class, defined in *sdk/controllers/server/ControllerBaseSvr.h*. All controllers are managed by the *ssdk\:\:ctls\:\:ControllerManagerSvr* class, which is responsible for instantiation of individual controller objects, querying their state, parsing event strings received from the Network Transport layer and distributing them to their respective \"drivers\".
+
+#### Additional Notes
+
+- Game/XBox Controller on Linux Server:
+    - Haptic feedback is unavailable on Linux Server because evdev handles input events exclusively and does not support generating output events.
+    - Currently, only one Xbox controller can be emulated on a Linux server due to system and libevdev restrictions. Typically, a Linux system has a single /dev/uinput device node used for simulating Xbox controller input events. Creating multiple uinput instances with libevdev does not process synthetic input events from virtual Xbox controllers effectively. Mouse and keyboard simulation is managed differently, using the XTest extension, which does not support game controller events. All of this concerns writing events using evdev. For reading purposes on the client-side, there is no issue. We utilize /dev/input/eventX nodes, which represent physical input devices connected to the system.
+- Touch Controller on Linux Server:
+    - The Linux Server does not support true multi-touch functionality. There is no equivalent to Windows' InjectTouchInput() for simulating multi-touch interactions. Furthermore, XTest does not support multi-touch events.
+- Mouse cursor movement on the Wayland windowing protocol is not ideal and can experience flickering, but it works perfectly with the X.Org protocol. Cursor pointer warping, which involves setting or changing the mouse cursor's position, does not function under Wayland due to intentional security and design considerations. Additionally, remote desktop tools like VNC do not operate on Wayland. However, RDP works fine on Wayland since it is not a real screen share but creates a virtual desktop. Although there is a workaround for Wayland, X.Org is preferable due to better performance.
