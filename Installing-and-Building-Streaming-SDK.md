@@ -60,7 +60,7 @@ export VULKAN_SDK=/home/johndoe/VulkanSDK/1.4.313.0/x86_64
     - CMake Tools
 
 #### Install the latest AMDGPU driver and AMF Runtime (AMD graphics platforms only):
-To run the server, you need to have an AMD GPU or APU with an AMD driver and Vulkan support through AMDGPU or Mesa. You also need the AMF runtime to be installed. Prior to AMDGPU Pro driver version 25.30 AMF runtime was included with the AMDGPU Pro driver. Starting with version 25.30 AMF runtime is provided as a separate package called 'AMF Linux Driver Package' available from [AMD Driver and Support page](https://www.amd.com/en/support).
+To run the server, you need to have an AMD GPU or APU with an AMD driver and Vulkan support through AMDGPU or Mesa. You also need the AMF runtime to be installed. Prior to AMDGPU Pro driver version 25.20 AMF runtime was included with the AMDGPU Pro driver. Starting with version 25.20 AMF runtime is provided as a separate package called 'AMF Linux Driver Package' available from [AMD Driver and Support page](https://www.amd.com/en/support).
 Follow these steps to install the AMDGPU Pro driver and AMF runtime:
 - Download the latest AMDGPU Pro driver from [AMD Driver and Support page](https://www.amd.com/en/support) or use the driver included with your Linux distribution.
 - Follow the instructions provided in the AMF Wiki to install the AMF Linux Driver Package: [AMF Linux Driver Package Installation Instructions](https://github.com/GPUOpen-LibrariesAndSDKs/AMF/wiki/Driver%20Linux)
