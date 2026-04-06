@@ -14,7 +14,7 @@ git pull --recurse-submodules
 ## Build Streaming SDK Libraries and Samples
 Streaming SDK uses Cmake as the build system. CMake creates projects for various build systems and calls them behind the scene depending on your target platform. Follow the instructions below for the respective operating system to build AMD Interactive Streaming SDK and its samples.
 ### Build AMD Interactive Streaming SDK for Windows
-On Windows we build it using [Microsoft Visual Studio](https://visualstudio.microsoft.com/vs/community/) or [Visual Studio Code](https://code.visualstudio.com/). You can also build it using [Visual Studio Code](https://code.visualstudio.com/) with the [C/C++ extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools). Make sure that you have Cmake installed.
+On Windows we build it using [Microsoft Visual Studio](https://visualstudio.microsoft.com/vs/community/). You can also build it using [Visual Studio Code](https://code.visualstudio.com/) with the [C/C++ extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools). Make sure that you have Cmake installed.
 
 AMF also depends on these prerequisites:
 - The latest [Vulkan SDK](https://vulkan.lunarg.com/sdk/home)
@@ -72,7 +72,7 @@ Install the latest proprietary driver from NVidia. We recommend against using th
 Intel drivers are installed together with your Linux OS. 
 IMPORTANT: You need to explicitly enable the accelerated video decoder by setting the *ANV_VIDEO_DECODE* environment variable to 1. It it is a good idea to add the `export ANV_VIDEO_DECODE=1` line to your ~/.profile
 ##### Adding AMF Support to Non-AMD Platforms
-Interactive Streaming SDK includes a 'Lite' version of AMF in the *prebuilt/Linux/x86_64* directory in a form of a prebuilt shared library called *libamfrtlt64.so.1.4.\**. The last number in the file name might change as new versions of AMF are released. Include this shared library with your client application and a place a symlink to this shared libarary named *libamfrtlt64.so.1* next to your client executable.
+Interactive Streaming SDK includes a 'Lite' version of AMF in the *prebuilt/Linux/x86_64* directory in a form of a prebuilt shared library called *libamfrtlt64.so.1.4.**. The last number in the file name might change as new versions of AMF are released. Include this shared library with your client application and a place a symlink to this shared libarary named *libamfrtlt64.so.1* next to your client executable.
 
 You can also install AMF Lite on AMD platforms as well, although this is unnecessary provided that AMF is installed.
 #### Build AMD Interactive Streaming SDK Libraries and Samples
@@ -89,6 +89,15 @@ Alternatively, you can build it from the command line as follows:
 cd <your project root directory>
 /usr/bin/cmake --build "build" --target all --
 ```
+### Build AMD Interactive Streaming SDK Client Sample for Android
+The Android client sample can be built on any platform supported by Android Studio, including Windows and Linux.
+
+- Install the latest [Android Studio](https://developer.android.com/studio).
+- Install the latest Android SDK and NDK using the Android Studio SDK Manager.
+- Ensure you have an Android client device running Android 12 (API level 31) or newer for testing and deployment.
+- In Android Studio, select **File -> Open...** and navigate to the `samples/SimpleStreamingClient-Android` folder in your Streaming SDK repository.
+- Open this folder as an Android Studio project. Android Studio will automatically configure and build all required Streaming SDK libraries and the Android client sample.
+
 ### Writing Your Own Streaming Applications With AMD Interactive Streaming SDK
 Streaming SDK is an open source project, hence binaries can always be compiled from source and therefore ABI compatibility between different versions of Streaming SDK does not need to be maintained. We will make every effort to maintain consistency of the API between versions, however circumstances justifying some API changes may arise in the future.
 
