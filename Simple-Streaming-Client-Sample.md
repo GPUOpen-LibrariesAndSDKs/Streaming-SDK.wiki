@@ -24,6 +24,7 @@ Audio post-processing includes the following:
 The following audio codecs are supported:
 - AAC
 - Opus
+- Uncompressed 16-bit PCM
 
 The following hardware configurations are supported:
 - An AMD or Intel CPU or APU
@@ -137,7 +138,7 @@ On **Android**, input events are initially delivered in Java to the activity. Hi
 
 This design was chosen intentionally to keep the overall application architecture for Windows, Linux, and Android as similar as possible, with the majority of reusable logic implemented in C++, and the Java layer confined to receiving input events from the Android OS and passing them down to the shared C++ code.
 
-#### Mouse Handling on Android – Limitations
+#### Mouse Handling on Android Â– Limitations
 
 Mouse support on Android differs significantly from Windows and Linux, and these differences directly affect how desktop-style applications and games behave when streamed:
 
@@ -150,18 +151,18 @@ Mouse support on Android differs significantly from Windows and Linux, and these
 
   For these games, a better user experience can often be achieved by using an **Xbox controller or another joystick/gamepad connected to the client** instead of relying on mouse input.
 
-- **Cursor flicker on Android 12–14**: On Android versions prior to **Android 15 (Android V, API level 35)**, there is a platform bug where changing the cursor shape on the server side (for example, from an arrow to a resize cursor) can cause the default Android cursor to appear briefly, resulting in visible cursor flicker. This is a known Android OS issue that has been fixed starting with Android 15, where cursor changes are handled correctly without intermittent flicker.
+- **Cursor flicker on Android 12Â–14**: On Android versions prior to **Android 15 (Android V, API level 35)**, there is a platform bug where changing the cursor shape on the server side (for example, from an arrow to a resize cursor) can cause the default Android cursor to appear briefly, resulting in visible cursor flicker. This is a known Android OS issue that has been fixed starting with Android 15, where cursor changes are handled correctly without intermittent flicker.
 
-#### Keyboard Handling on Android – Limitations
+#### Keyboard Handling on Android Â– Limitations
 
 Keyboard handling on Android is also different from Windows and Linux. Certain key combinations are **reserved by the Android OS** and are intercepted at the framework level before they reach the application. As a result, they cannot be forwarded by the Simple Streaming Client to the remote server.
 
 Examples of key combinations commonly reserved for system use include:
 
-- **Alt+Tab** – used by Android to switch between activities or recent apps. The framework consumes this combination to handle task switching, so the key events are not delivered to the client application.
-- **Meta (Windows key) / Search combinations** – keys such as the Meta/Windows key or Search key (often mapped to a dedicated hardware or soft key) are used to open the launcher, app search, or assistant experiences. When pressed alone or in certain combinations (for example, Meta + another key), these are handled by the system UI and not passed through to the app.
-- **System navigation keys** – keys or key combinations mapped to **Home**, **Back**, and **Recent Apps** (for example, hardware keys or dedicated keyboard keys on some devices) are interpreted as navigation commands. Android consumes these events to navigate between activities and the home screen.
-- **Volume keys** – **Volume Up** and **Volume Down** are typically routed to the system to control device volume and may not be reliably delivered to applications as standard key events, depending on device and OEM behavior.
-- **Power / Screen lock** – the Power key and combinations involving it (such as Power + Volume) are reserved for system actions like locking the screen, taking screenshots, or displaying power menus and are not available to applications.
+- **Alt+Tab** Â– used by Android to switch between activities or recent apps. The framework consumes this combination to handle task switching, so the key events are not delivered to the client application.
+- **Meta (Windows key) / Search combinations** Â– keys such as the Meta/Windows key or Search key (often mapped to a dedicated hardware or soft key) are used to open the launcher, app search, or assistant experiences. When pressed alone or in certain combinations (for example, Meta + another key), these are handled by the system UI and not passed through to the app.
+- **System navigation keys** Â– keys or key combinations mapped to **Home**, **Back**, and **Recent Apps** (for example, hardware keys or dedicated keyboard keys on some devices) are interpreted as navigation commands. Android consumes these events to navigate between activities and the home screen.
+- **Volume keys** Â– **Volume Up** and **Volume Down** are typically routed to the system to control device volume and may not be reliably delivered to applications as standard key events, depending on device and OEM behavior.
+- **Power / Screen lock** Â– the Power key and combinations involving it (such as Power + Volume) are reserved for system actions like locking the screen, taking screenshots, or displaying power menus and are not available to applications.
 
 Because these key combinations are handled at the OS level, the Simple Streaming Client running on Android cannot see them and therefore cannot forward them to the remote desktop or game running on the server. This behavior is by design in Android, to ensure that global navigation and system actions remain responsive and consistent across applications.
