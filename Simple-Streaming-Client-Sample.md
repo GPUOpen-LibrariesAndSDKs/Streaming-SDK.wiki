@@ -151,7 +151,7 @@ Mouse support on Android differs significantly from Windows and Linux, and these
 
   For these games, a better user experience can often be achieved by using an **Xbox controller or another joystick/gamepad connected to the client** instead of relying on mouse input.
 
-- **Cursor flicker on Android 1214**: On Android versions prior to **Android 15 (Android V, API level 35)**, there is a platform bug where changing the cursor shape on the server side (for example, from an arrow to a resize cursor) can cause the default Android cursor to appear briefly, resulting in visible cursor flicker. This is a known Android OS issue that has been fixed starting with Android 15, where cursor changes are handled correctly without intermittent flicker.
+- **Cursor flicker on Android 12-14**: On Android versions prior to **Android 15 (Android V, API level 35)**, there is a platform bug where changing the cursor shape on the server side (for example, from an arrow to a resize cursor) can cause the default Android cursor to appear briefly, resulting in visible cursor flicker. This is a known Android OS issue that has been fixed starting with Android 15, where cursor changes are handled correctly without intermittent flicker.
 
 #### Keyboard Handling on Android: Limitations
 
