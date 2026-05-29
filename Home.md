@@ -11,7 +11,7 @@ These Wiki pages provide a comprehensive guide on how to build low latency strea
 - Windows 10
 - Windows 11
 - Windows Server 2019 or newer
-- Ubuntu 24.04/22.04 with the AMD proprietary driver with AMF support installed. Other distributions, such as RHEL and SLED, supported by the AMD driver *should* also work, however we are not testing with these distributions and dependency packages needed to successfully build the SDK on these systems would be different.
+- Ubuntu 26.04/24.04/22.04 with the AMD proprietary driver with AMF support installed. Other distributions, such as RHEL and SLED, supported by the AMD driver *should* also work, however we are not testing with these distributions and dependency packages needed to successfully build the SDK on these systems would be different.
 
 ## Hardware Requirements
 ### Server:
