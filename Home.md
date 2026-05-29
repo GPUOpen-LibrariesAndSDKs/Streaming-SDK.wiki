@@ -19,7 +19,7 @@ An AMD GPU or APU supported by the current display driver. Currently this includ
 
 ### Client:
 - **Microsoft Windows:** An AMD, NVidia or Intel GPU or APU with a hardware-accelerated video decoder, supporting at least one of the following video codecs: AVC/h.264, HEVC/h.265 or AV1.
-- **Linux:** An AMD GPU or APU with a hardware-accelerated video decoder, supporting at least one of the following video codecs: AVC/h.264, HEVC/h.265 or AV1.
+- **Linux:** An AMD, Intel or NVidia GPU or APU with a hardware-accelerated video decoder, supporting at least one of the following video codecs: AVC/h.264, HEVC/h.265 or AV1.
 
 ## Installing and Building SDK Libraries and Samples
 - [Installing and Building AMD Interactive Streaming SDK](Installing-and-Building-Streaming-SDK).
