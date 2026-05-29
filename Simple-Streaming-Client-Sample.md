@@ -32,7 +32,7 @@ The following hardware configurations are supported:
 - AMD, NVidia or Intel GPU with a hardware-accelerated video decoder supporting at least one of the supported codecs. **NOTE:** additional steps are required to run the client sample on a non-AMD GPU. See the [Running on non-AMD GPU](#Running-the-Client-Sample-on-a-non-AMD-GPU) section for more details
 
 #### Linux:
-- An AMD discrete GPU or APU supported by the AMDGPU Pro driver
+- An AMD, NVidia or Intel discrete GPU or APU supported by the AMDGPU Pro driver
 
 ## Running the Simple Streaming Client Sample on Windows and Linux
 Run the *SimpleStreamingClient* executable with the following command line parameters (command line parameters are not case-sensitive):
