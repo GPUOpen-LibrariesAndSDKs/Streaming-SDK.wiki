@@ -138,7 +138,7 @@ On **Android**, input events are initially delivered in Java to the activity. Hi
 
 This design was chosen intentionally to keep the overall application architecture for Windows, Linux, and Android as similar as possible, with the majority of reusable logic implemented in C++, and the Java layer confined to receiving input events from the Android OS and passing them down to the shared C++ code.
 
-#### Mouse Handling on Android  Limitations
+#### Mouse Handling on Android: Limitations
 
 Mouse support on Android differs significantly from Windows and Linux, and these differences directly affect how desktop-style applications and games behave when streamed:
 
@@ -153,7 +153,7 @@ Mouse support on Android differs significantly from Windows and Linux, and these
 
 - **Cursor flicker on Android 1214**: On Android versions prior to **Android 15 (Android V, API level 35)**, there is a platform bug where changing the cursor shape on the server side (for example, from an arrow to a resize cursor) can cause the default Android cursor to appear briefly, resulting in visible cursor flicker. This is a known Android OS issue that has been fixed starting with Android 15, where cursor changes are handled correctly without intermittent flicker.
 
-#### Keyboard Handling on Android  Limitations
+#### Keyboard Handling on Android: Limitations
 
 Keyboard handling on Android is also different from Windows and Linux. Certain key combinations are **reserved by the Android OS** and are intercepted at the framework level before they reach the application. As a result, they cannot be forwarded by the Simple Streaming Client to the remote server.
 
